@@ -1,0 +1,61 @@
+{
+    "version": "2.0.0",
+    "tasks": [     
+        {
+            "label": "运行debug.sh",
+            "type": "shell",
+            "command": ".vscode/debug.sh",
+            "args": [
+                "${file}",
+                "${input:resource}",
+                "${workspaceFolder}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "shared"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "srun运行",
+            "type": "shell",
+            "command": ".vscode/srun.sh",
+            "problemMatcher": [],
+            "args": [
+                "${input:resource}",
+                "${workspaceFolder}",
+                "${file}"
+            ]
+        },
+        {
+            "label": "sbatch后台运行",
+            "type": "shell",
+            "command": ".vscode/sbatch_wrapper.sh",
+            "args": [
+                "${input:resource}",
+                "${file}"
+            ],
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "silent"
+            }
+        }
+    ],
+    "inputs": [
+        {
+            "id": "resource",
+            "type": "pickString",
+            "description": "选择资源类型",
+            "options": [
+                "A800",
+                "L40",
+                "intel"
+            ],
+            "default": "A800"
+        }
+    ]
+}

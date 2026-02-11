@@ -1,0 +1,23 @@
+[project]
+name = "hpctutorial"
+version = "0.1.0"
+description = "This is a tutorial project for uv and hpc"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "debugpy>=1.8.20",
+    "numpy>=2.2.6",
+    "torch==2.5.1",
+]
+
+
+[tool.uv.sources]
+torch = [
+  { index = "pytorch-cu121", marker = "sys_platform == 'linux' or sys_platform == 'win32'" },
+]
+
+
+[[tool.uv.index]]
+name = "pytorch-cu121"
+url = "https://download.pytorch.org/whl/cu121"
+explicit = true
